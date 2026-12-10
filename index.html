@@ -5,55 +5,582 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CSE 463 | eBay Shopping Redesign – Interactive Prototype</title>
 <style>
-:root{--blue:#0654ba;--blue-dark:#0548a0;--blue-light:#e8f0fe;--blue-bg:#f0f6ff;--ink:#191919;--text:#333;--muted:#6b7280;--light:#9ca3af;--border:#e2e5ea;--bg:#f7f8fa;--card:#fff;--green:#137a54;--green-bg:#e4f5ed;--green-border:#b3dfcc;--orange:#b35c00;--orange-bg:#fff3e0;--orange-border:#f0dca0;--red:#b91c1c;--red-bg:#fef2f2;--red-border:#fca5a5;--radius:14px;--radius-sm:10px;--shadow:0 2px 16px rgba(0,0,0,.05);--font:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer;transition:all .15s ease}img{display:block;max-width:100%}a{color:var(--blue);text-decoration:none}
-.navbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;height:68px;gap:24px}.logo{font-weight:900;font-size:30px;color:var(--blue);letter-spacing:-1.4px;flex-shrink:0}.logo b{color:#e53238}.nav-search{flex:1;display:flex;max-width:640px}.nav-search input{flex:1;height:44px;border:2px solid var(--blue);border-right:none;border-radius:var(--radius-sm) 0 0 var(--radius-sm);padding:0 16px;font-size:14px;outline:none;background:#fff}.nav-search input:focus{box-shadow:0 0 0 3px rgba(6,84,186,.12)}.nav-search button{background:var(--blue);color:#fff;border:none;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:0 20px;font-weight:700;font-size:14px}.nav-search button:hover{background:var(--blue-dark)}.nav-right{display:flex;align-items:center;gap:16px;margin-left:auto}.nav-chip{border:1px solid var(--border);border-radius:24px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--muted);background:#fff;white-space:nowrap}.nav-chip b{color:var(--blue)}.btn-reset{background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--radius-sm);padding:8px 16px;font-size:13px;font-weight:700}.btn-reset:hover{background:var(--blue-light)}
-.progress-wrap{max-width:1280px;margin:0 auto;padding:20px 32px 0}.progress-track{display:flex;gap:4px;margin-bottom:8px}.progress-track .bar{flex:1;height:4px;background:#e5e7eb;border-radius:2px;transition:background .3s}.progress-track .bar.done{background:var(--blue)}.progress-labels{display:flex;gap:4px}.progress-labels span{flex:1;text-align:center;font-size:11px;color:var(--light);font-weight:500;transition:color .2s}.progress-labels span.now{color:var(--blue);font-weight:700}
-.main{max-width:1280px;margin:0 auto;padding:28px 32px 100px}.screen{display:none}.screen.active{display:block}.state-tag{display:inline-flex;align-items:center;gap:6px;background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:700;padding:5px 14px;border-radius:24px;margin-bottom:14px;letter-spacing:.3px}.page-title{font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-bottom:6px}.page-sub{font-size:16px;color:var(--muted);max-width:720px;margin-bottom:28px}
-.card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}.g2{display:grid;grid-template-columns:1fr 400px;gap:28px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.fg{margin-bottom:18px}.fg label{display:block;font-weight:700;font-size:13px;margin-bottom:5px;color:var(--ink)}.fg inpt,.fg select{width:100%;height:46px;border:1.5px solid #c7cdd6;border-radius:var(--radius-sm);padding:0 14px;font-size:14px;background:#fff;color:var(--ink);transition:border .15s}.fg input:focus,.fg select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(6,84,186,.12)}.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fg-hint{font-size:11px;color:var(--light);margin-top:4px}.field-err{font-size:13px;color:var(--red);font-weight:600;margin-top:6px}
-.btn{border:none;border-radius:var(--radius-sm);padding:14px 28px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:6px}.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue-dark)}.btn-s{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn-s:hover{background:var(--blue-light)}.btn-full{width:100%}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.pcard{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}.pcard:hover{border-color:var(--blue);box-shadow:0 4px 24px rgba(6,84,186,.1)}.pcard.chosen{border-color:var(--blue);box-shadow:0 0 0 3px rgba(6,84,186,.15)}.pcard-img{background:linear-gradient(145deg,#edf3fa,#d4dfee);height:190px;display:flex;align-items:center;justify-content:center;position:relative}.pcard-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}.badge-good{background:var(--orange-bg);color:var(--orange)}.badge-vgood{background:var(--green-bg);color:var(--green)}.pcard-body{padding:20px;display:flex;flex-direction:column;flex:1}.pcard-body h3{font-size:16px;font-weight:700;margin-bottom:3px}.pcard-seller{font-size:13px;color:var(--muted);margin-bottom:2px}.pcard-rating{font-size:12px;color:var(--light);margin-bottom:14px}.pcard-price{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:2px}.pcard-breakdown{font-size:12px;color:var(--light);margin-bottom:16px}.pcard-body .btn{margin-top:auto}
-.phone{width:72px;height:130px;background:#1a2332;border-radius:16px;border:4px solid #2a3545;position:relative;box-shadow:6px 8px 24px rgba(40,60,90,.22)}.phone::before{content:"";position:absolute;inset:6px;border-radius:8px;background:linear-gradient(140deg,#4c65b4,#7aa8d1 55%,#e3aac6)}.phone::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:18px;height:4px;background:#1a2332;border-radius:4px}.phone-lg{width:100px;height:180px;border-radius:20px;border-width:5px}.phone-lg::before{inset:7px;border-radius:10px}.phone-lg::after{width:24px;height:5px;top:7px}
-.tbl-wrap{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse}th{background:#f8f9fb;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:14px 18px;text-align:left;border-bottom:1px solid var(--border)}td{padding:16px 18px;border-bottom:1px solid #f3f4f6;font-size:14px;vertical-align:middle}tr:last-child td{border:none}.sel-row{background:var(--blue-bg)}.radio-td{width:52px;text-align:center}.radio-td input[type="radio"]{width:18px;height:18px;accent-color:var(--blue)}.seller-nm{font-weight:700}.seller-sub{font-size:12px;color:var(--light)}.cond-tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700}.cond-g{background:var(--orange-bg);color:var(--orange)}.cond-vg{background:var(--green-bg);color:var(--green)}.total-big{font-size:20px;font-weight:800}.total-note{font-size:11px;color:var(--light);margin-top:1px}
-.drow{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid #f3f4f6;font-size:14px}.drow:last-child{border:none}.drow-label{color:var(--muted)}.drow-val{font-weight:700}
-.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;font-size:14px}.chk:last-child{border:none}.chk-icon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}.chk-ok{background:var(--green-bg);color:var(--green)}.chk-pend{background:var(--orange-bg);color:var(--orange)}.chk-lbl{color:var(--muted)}.chk-val{font-weight:700;margin-left:auto}
-.alert-warn{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius-sm);padding:18px;margin-bottom:18px}.alert-warn b{color:var(--red)}.alert-warn p{color:#7f1d1d;font-size:14px;margin-top:4px}.alert-ok{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:20px}.alert-ok b{color:var(--green);font-size:16px}.alert-ok p{color:#14532d;font-size:14px;margin-top:4px}.hint{background:var(--blue-bg);border-left:4px solid var(--blue);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:13px;color:var(--text);margin-bottom:24px}.note-box{background:#fffbeb;border:1px solid var(--orange-border);border-radius:var(--radius-sm);padding:14px;font-size:12px;color:#92400e;margin-top:18px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;align-items:center}.ftag{background:var(--blue-light);color:var(--blue);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600}.fcount{font-size:13px;color:var(--light);margin-left:6px}
+/* ═══ DESIGN TOKENS ═══ */
+:root {
+  --blue:#0654ba; --blue-dark:#0548a0; --blue-light:#e8f0fe; --blue-bg:#f0f6ff;
+  --ink:#191919; --text:#333; --muted:#6b7280; --light:#9ca3af;
+  --border:#e2e5ea; --bg:#f7f8fa; --card:#fff;
+  --green:#137a54; --green-bg:#e4f5ed; --green-border:#b3dfcc;
+  --orange:#b35c00; --orange-bg:#fff3e0; --orange-border:#f0dca0;
+  --red:#b91c1c; --red-bg:#fef2f2; --red-border:#fca5a5;
+  --radius:14px; --radius-sm:10px; --shadow:0 2px 16px rgba(0,0,0,.05);
+  --font:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+/* ═══ RESET ═══ */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer;transition:all .15s ease}
+img{display:block;max-width:100%}
+a{color:var(--blue);text-decoration:none}
+
+/* ═══ NAVBAR ═══ */
+.navbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;height:68px;gap:24px}
+.logo{font-weight:900;font-size:30px;color:var(--blue);letter-spacing:-1.4px;flex-shrink:0}
+.logo b{color:#e53238}
+.nav-search{flex:1;display:flex;max-width:640px}
+.nav-search input{flex:1;height:44px;border:2px solid var(--blue);border-right:none;border-radius:var(--radius-sm) 0 0 var(--radius-sm);padding:0 16px;font-size:14px;outline:none;background:#fff}
+.nav-search input:focus{box-shadow:0 0 0 3px rgba(6,84,186,.12)}
+.nav-search button{background:var(--blue);color:#fff;border:none;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:0 20px;font-weight:700;font-size:14px}
+.nav-search button:hover{background:var(--blue-dark)}
+.nav-right{display:flex;align-items:center;gap:16px;margin-left:auto}
+.nav-chip{border:1px solid var(--border);border-radius:24px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--muted);background:#fff;white-space:nowrap}
+.nav-chip b{color:var(--blue)}
+.btn-reset{background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--radius-sm);padding:8px 16px;font-size:13px;font-weight:700}
+.btn-reset:hover{background:var(--blue-light)}
+
+/* ═══ PROGRESS BAR ═══ */
+.progress-wrap{max-width:1280px;margin:0 auto;padding:20px 32px 0}
+.progress-track{display:flex;gap:4px;margin-bottom:8px}
+.progress-track .bar{flex:1;height:4px;background:#e5e7eb;border-radius:2px;transition:background .3s}
+.progress-track .bar.done{background:var(--blue)}
+.progress-labels{display:flex;gap:4px}
+.progress-labels span{flex:1;text-align:center;font-size:11px;color:var(--light);font-weight:500;transition:color .2s}
+.progress-labels span.now{color:var(--blue);font-weight:700}
+
+/* ═══ MAIN ═══ */
+.main{max-width:1280px;margin:0 auto;padding:28px 32px 100px}
+.screen{display:none}.screen.active{display:block}
+.state-tag{display:inline-flex;align-items:center;gap:6px;background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:700;padding:5px 14px;border-radius:24px;margin-bottom:14px;letter-spacing:.3px}
+.page-title{font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-bottom:6px}
+.page-sub{font-size:16px;color:var(--muted);max-width:720px;margin-bottom:28px}
+
+/* ═══ CARDS ═══ */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+
+/* ═══ GRID HELPERS ═══ */
+.g2{display:grid;grid-template-columns:1fr 400px;gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+/* ═══ FORM ═══ */
+.fg{margin-bottom:18px}
+.fg label{display:block;font-weight:700;font-size:13px;margin-bottom:5px;color:var(--ink)}
+.fg input,.fg select{width:100%;height:46px;border:1.5px solid #c7cdd6;border-radius:var(--radius-sm);padding:0 14px;font-size:14px;background:#fff;color:var(--ink);transition:border .15s}
+.fg input:focus,.fg select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(6,84,186,.12)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg-hint{font-size:11px;color:var(--light);margin-top:4px}
+.field-err{font-size:13px;color:var(--red);font-weight:600;margin-top:6px}
+
+/* ═══ BUTTONS ═══ */
+.btn{border:none;border-radius:var(--radius-sm);padding:14px 28px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue-dark)}
+.btn-s{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn-s:hover{background:var(--blue-light)}
+.btn-g{background:transparent;color:var(--blue);border:none;padding:14px 8px}
+.btn-full{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* ═══ PRODUCT CARDS ═══ */
+.pcard{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.pcard:hover{border-color:var(--blue);box-shadow:0 4px 24px rgba(6,84,186,.1)}
+.pcard.chosen{border-color:var(--blue);box-shadow:0 0 0 3px rgba(6,84,186,.15)}
+.pcard-img{background:linear-gradient(145deg,#edf3fa,#d4dfee);height:190px;display:flex;align-items:center;justify-content:center;position:relative}
+.pcard-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}
+.badge-good{background:var(--orange-bg);color:var(--orange)}
+.badge-vgood{background:var(--green-bg);color:var(--green)}
+.pcard-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.pcard-body h3{font-size:16px;font-weight:700;margin-bottom:3px}
+.pcard-seller{font-size:13px;color:var(--muted);margin-bottom:2px}
+.pcard-rating{font-size:12px;color:var(--light);margin-bottom:14px}
+.pcard-price{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:2px}
+.pcard-breakdown{font-size:12px;color:var(--light);margin-bottom:16px}
+.pcard-body .btn{margin-top:auto}
+
+/* ═══ PHONE ILLUSTRATION ═══ */
+.phone{width:72px;height:130px;background:#1a2332;border-radius:16px;border:4px solid #2a3545;position:relative;box-shadow:6px 8px 24px rgba(40,60,90,.22)}
+.phone::before{content:"";position:absolute;inset:6px;border-radius:8px;background:linear-gradient(140deg,#4c65b4,#7aa8d1 55%,#e3aac6)}
+.phone::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:18px;height:4px;background:#1a2332;border-radius:4px}
+.phone-lg{width:100px;height:180px;border-radius:20px;border-width:5px}
+.phone-lg::before{inset:7px;border-radius:10px}
+.phone-lg::after{width:24px;height:5px;top:7px}
+
+/* ═══ COMPARISON TABLE ═══ */
+.tbl-wrap{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+th{background:#f8f9fb;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:14px 18px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:16px 18px;border-bottom:1px solid #f3f4f6;font-size:14px;vertical-align:middle}
+tr:last-child td{border:none}
+.sel-row{background:var(--blue-bg)}
+.radio-td{width:52px;text-align:center}
+.radio-td input[type="radio"]{width:18px;height:18px;accent-color:var(--blue)}
+.seller-nm{font-weight:700}.seller-sub{font-size:12px;color:var(--light)}
+.cond-tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700}
+.cond-g{background:var(--orange-bg);color:var(--orange)}
+.cond-vg{background:var(--green-bg);color:var(--green)}
+.total-big{font-size:20px;font-weight:800}
+.total-note{font-size:11px;color:var(--light);margin-top:1px}
+
+/* ═══ DETAIL ROWS ═══ */
+.drow{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+.drow:last-child{border:none}
+.drow-label{color:var(--muted)}
+.drow-val{font-weight:700}
+
+/* ═══ CHECKLIST ═══ */
+.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+.chk:last-child{border:none}
+.chk-icon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.chk-ok{background:var(--green-bg);color:var(--green)}
+.chk-pend{background:var(--orange-bg);color:var(--orange)}
+.chk-lbl{color:var(--muted)}.chk-val{font-weight:700;margin-left:auto}
+
+/* ═══ ALERTS ═══ */
+.alert-warn{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius-sm);padding:18px;margin-bottom:18px}
+.alert-warn b{color:var(--red)}
+.alert-warn p{color:#7f1d1d;font-size:14px;margin-top:4px}
+.alert-ok{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:20px}
+.alert-ok b{color:var(--green);font-size:16px}
+.alert-ok p{color:#14532d;font-size:14px;margin-top:4px}
+.hint{background:var(--blue-bg);border-left:4px solid var(--blue);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:13px;color:var(--text);margin-bottom:24px}
+.note-box{background:#fffbeb;border:1px solid var(--orange-border);border-radius:var(--radius-sm);padding:14px;font-size:12px;color:#92400e;margin-top:18px}
+
+/* ═══ FILTERS ═══ */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;align-items:center}
+.ftag{background:var(--blue-light);color:var(--blue);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.fcount{font-size:13px;color:var(--light);margin-left:6px}
+
+/* ═══ STATUS ═══ */
 .status-done{font-weight:700;color:var(--green);font-size:15px;margin-top:12px}
+
+/* ═══ FOOTER ═══ */
 .footer{max-width:1280px;margin:0 auto;padding:20px 32px;font-size:11px;color:var(--light);border-top:1px solid var(--border)}
-@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}.fg-row{grid-template-columns:1fr}.nav-search{max-width:none}.nav-inner{flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.main{padding:20px 16px 80px}}
+
+/* ═══ REVIEWS & SELLER ═══ */
+.reviews-section{margin-top:28px}
+.reviews-section h3{font-size:18px;font-weight:800;margin-bottom:16px}
+.reviews-summary{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:18px;background:var(--blue-bg);border-radius:var(--radius-sm)}
+.reviews-avg{font-size:36px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+.reviews-stars{color:#f59e0b;font-size:18px;letter-spacing:1px}
+.reviews-count{font-size:13px;color:var(--muted);margin-top:2px}
+.review-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;background:#fff}
+.review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.review-author{font-weight:700;font-size:13px}
+.review-date{font-size:12px;color:var(--light)}
+.review-stars{color:#f59e0b;font-size:13px;margin-bottom:6px}
+.review-text{font-size:14px;color:var(--text);line-height:1.5}
+.review-verified{font-size:11px;color:var(--green);font-weight:600;margin-top:6px}
+.reviews-toggle{background:none;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px;width:100%;font-size:13px;font-weight:600;color:var(--blue);cursor:pointer;margin-top:4px}
+.reviews-toggle:hover{background:var(--blue-light);border-color:var(--blue)}
+.seller-detail-card{margin-top:16px}
+.seller-detail-card h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.seller-stat{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+.seller-stat:last-child{border:none}
+.seller-stat-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.seller-stat-label{color:var(--muted);font-size:13px}
+.seller-stat-val{font-weight:700;margin-left:auto}
+.seller-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-bg);color:var(--green);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;margin-top:8px}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .g2,.g3{grid-template-columns:1fr}
+  .fg-row{grid-template-columns:1fr}
+  .nav-search{max-width:none}
+  .nav-inner{flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}
+  .main{padding:20px 16px 80px}
+}
 </style>
 </head>
 <body>
-<nav class="navbar"><div class="nav-inner"><div class="logo">ebay<b>.</b></div><div class="nav-search"><input type="text" value="Unlocked used iPhone 13 128GB" placeholder="Search for anything"><button>Search</button></div><div class="nav-right"><span class="nav-chip" id="navChip"><b>S1</b> · Search</span><button class="btn-reset" onclick="resetAll()">Reset prototype</button></div></div></nav>
-<div class="progress-wrap"><div class="progress-track" id="pBar"></div><div class="progress-labels" id="pLabels"></div></div>
-<div class="main">
-<section class="screen active" id="s1"><div class="state-tag">S1 · Product Search</div><div class="page-title">Find a dependable used iPhone | without surprises.</div><p class="page-sub">Shop by the total price you'll actually pay, not just the advertised price. Set your budget and condition filters so only relevant results appear.</p><div class="g2"><div class="card"><div class="fg"><label for="q">What are you looking for?</label><input id="q" type="text" value="Unlocked used iPhone 13 128GB"></div><div class="fg-row"><div class="fg"><label for="budget">Max total (before tax)</label><select id="budget"><option value="250">$250</option><option selected value="300">$300</option><option value="350">$350</option></select></div><div class="fg"><label for="cond">Minimum condition</label><select id="cond"><option>Good or better</option><option>Very good or better</option></select></div></div><button class="btn btn-p btn-full" onclick="go(2)">Find matching phones →</button></div><div class="card"><h3 style="font-size:16px;margin-bottom:14px">Your shopping goal</h3><p style="font-size:14px;color:var(--text);margin-bottom:14px">Buy one used, unlocked iPhone 13 with 128 GB of storage for no more than <b>$300 total</b> (before tax), including shipping, from a credible seller.</p><div class="hint" style="margin-bottom:14px">Before confirming, verify: condition, shipping cost, selected color, delivery address, and total price.</div></div></div></section>
-<section class="screen" id="s2"><div class="state-tag">S2 · Search Results</div><div class="page-title">3 phones match your budget</div><p class="page-sub">Each listing displays item + shipping together so you compare the real cost | not just the listed price.</p><div class="filters"><span class="ftag">Under $300 total</span><span class="ftag">Good or better</span><span class="ftag">Unlocked · 128GB</span><span class="fcount">3 results</span></div><div id="cards" class="g3"></div><div class="actions"><button class="btn btn-s" onclick="go(1)">← Edit search</button><button class="btn btn-p" onclick="go(3)">Compare all 3 →</button></div></section>
-<section class="screen" id="s3"><div class="state-tag">S3 · Product Comparison</div><div class="page-title">Compare what matters before choosing</div><p class="page-sub">Price, shipping, condition, and seller feedback side by side | so nothing is hidden.</p><div class="hint">Select a listing below, then click "Inspect selected listing" to view details and choose a color.</div><div class="tbl-wrap"><table><thead><tr><th class="radio-td"></th><th>Seller</th><th>Condition</th><th>Feedback</th><th>Item</th><th>Shipping</th><th>Total before tax</th></tr></thead><tbody id="cmpRows"></tbody></table></div><div class="actions"><button class="btn btn-s" onclick="go(2)">← Results</button><button class="btn btn-p" onclick="go(4)">Inspect selected listing →</button></div></section>
-<section class="screen" id="s4"><div class="state-tag">S4 · Item Details & Color Selection</div><div class="page-title" id="d_title"></div><p class="page-sub">Review the listing details and choose a color before adding to your cart.</p><div class="g2"><div class="card"><div style="background:linear-gradient(145deg,#edf3fa,#d4dfee);border-radius:12px;height:260px;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><div class="phone phone-lg"></div></div><div style="font-size:30px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px" id="d_price"></div><div style="font-size:13px;color:var(--muted);margin-bottom:20px" id="d_note"></div><div id="d_facts"></div><div class="fg" style="margin-top:20px"><label for="color">Choose color</label><select id="color"><option value="">Select a color…</option><option value="Midnight">Midnight | available</option><option value="Blue">Blue | unavailable</option><option value="Starlight">Starlight | available</option></select><p class="fg-hint">Selecting "Blue" triggers the recovery condition (S5).</p></div><div class="actions"><button class="btn btn-s" onclick="go(3)">← Compare</button><button class="btn btn-p" style="flex:1" onclick="addCart()">Add to cart →</button></div></div><div><div class="card"><h3 style="font-size:16px;margin-bottom:14px">Decision checklist</h3><div id="d_chk"></div><div class="note-box">Selecting "Blue" intentionally triggers the recovery condition (S5). Your selected listing is preserved throughout.</div></div></div></div></section>
-<section class="screen" id="s5"><div class="state-tag">S5 · Error Recovery</div><div class="page-title">That color is no longer available.</div><p class="page-sub">Your selected phone, seller, and price are saved. Choose an available color to continue.</p><div class="card" style="max-width:720px"><div class="alert-warn"><b>⚠ Blue is unavailable for this listing.</b><p>Your product selection, seller, and price have not changed. No item has been added to your cart yet.</p></div><p style="font-size:14px;color:var(--text);margin-bottom:18px">Choose an available color and continue, or go back to compare other listings.</p><div class="fg"><label for="recColor">Available colors</label><select id="recColor"><option value="Midnight">Midnight</option><option value="Starlight">Starlight</option></select></div><div class="actions"><button class="btn btn-s" onclick="go(3)">← Compare other phones</button><button class="btn btn-p" onclick="recover()">Use this color & continue →</button></div></div></section>
-<section class="screen" id="s6"><div class="state-tag">S6 · Shopping Cart</div><div class="page-title">Review the exact item you'll receive</div><p class="page-sub">Verify every detail before proceeding to checkout. You can go back to change your selection.</p><div class="g2"><div class="card"><h3 style="font-size:16px;margin-bottom:16px">Cart · 1 item</h3><div id="cartInfo"></div><div class="actions"><button class="btn btn-s" onclick="go(4)">← Change selection</button><button class="btn btn-p" style="flex:1" onclick="go(7)">Continue to checkout →</button></div></div><div class="card"><h3 style="font-size:16px;margin-bottom:16px">Price transparency</h3><div id="cartTotals"></div><p style="font-size:11px;color:var(--light);margin-top:14px">Estimated tax is illustrative at 8% of item + shipping. This is not a real eBay tax quote.</p></div></div></section>
-<section class="screen" id="s7"><div class="state-tag">S7 · Simulated Checkout</div><div class="page-title">Check the details before placing your simulated order</div><p class="page-sub">Review your delivery and payment details before placing the order.</p><div class="g2"><div class="card"><h3 style="font-size:16px;margin-bottom:16px">Delivery information</h3><div class="fg"><label for="fname">Full name</label><input type="text" id="fname" value="Ash Example"></div><div class="fg"><label for="addr">Street address</label><input type="text" id="addr" value="123 Example Lane"></div><div class="fg"><label for="zip">ZIP code (5 digits)</label><input type="text" id="zip" maxlength="5" placeholder="Enter ZIP code"></div><div id="formErr" class="field-err" role="alert" aria-live="polite"></div><div class="fg"><label for="pay">Simulated payment</label><select id="pay"><option>Demo card ending 0000 (not charged)</option></select></div><div class="actions"><button class="btn btn-s" onclick="go(6)">← Edit cart</button><button class="btn btn-p" style="flex:1" onclick="confirmOrder()">Place simulated order →</button></div></div><div class="card"><h3 style="font-size:16px;margin-bottom:16px">Final order review</h3><div id="coTotals"></div><div class="hint" style="margin-top:16px">Double-check all details before confirming.</div></div></div></section>
-<section class="screen" id="s8"><div class="state-tag">S8 · Order Confirmation</div><div class="page-title">Your simulated order is complete.</div><div class="card" style="max-width:720px"><div class="alert-ok"><b>✓ Confirmation: DEMO-463-001</b><p>Your order has been placed successfully.</p></div><h3 style="font-size:16px;margin:20px 0 14px">What you selected</h3><div id="confirm"></div><p class="status-done">There is nothing else you need to do for this scenario.</p><div class="actions"><button class="btn btn-p" onclick="resetAll()">Start a new test →</button></div></div></section>
+
+<!-- ═══ NAV ═══ -->
+<nav class="navbar"><div class="nav-inner">
+  <div class="logo">ebay<b>.</b></div>
+  <div class="nav-search"><input type="text" value="Unlocked used iPhone 13 128GB" placeholder="Search for anything"><button>Search</button></div>
+  <div class="nav-right">
+    <span class="nav-chip" id="navChip"><b>S1</b> · Search</span>
+    <button class="btn-reset" onclick="resetAll()">Reset prototype</button>
+  </div>
+</div></nav>
+
+<!-- ═══ PROGRESS ═══ -->
+<div class="progress-wrap">
+  <div class="progress-track" id="pBar"></div>
+  <div class="progress-labels" id="pLabels"></div>
 </div>
-<div class="footer">eBay Shopping Redesign · Interactive Prototype</div>
+
+<!-- ═══ SCREENS ═══ -->
+<div class="main">
+
+<!-- S1 -->
+<section class="screen active" id="s1">
+  <div class="state-tag">S1 · Product Search</div>
+  <div class="page-title">Find a dependable used iPhone, without surprises.</div>
+  <p class="page-sub">Shop by the total price you'll actually pay, not just the advertised price. Set your budget and condition filters so only relevant results appear.</p>
+  <div class="g2">
+    <div class="card">
+      <div class="fg"><label for="q">What are you looking for?</label><input id="q" type="text" value="Unlocked used iPhone 13 128GB"></div>
+      <div class="fg-row">
+        <div class="fg"><label for="budget">Max total (before tax)</label><select id="budget"><option value="250">$250</option><option selected value="300">$300</option><option value="350">$350</option></select></div>
+        <div class="fg"><label for="cond">Minimum condition</label><select id="cond"><option>Good or better</option><option>Very good or better</option></select></div>
+      </div>
+      <button class="btn btn-p btn-full" onclick="go(2)">Find matching phones →</button>
+    </div>
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:14px">Your shopping goal</h3>
+      <p style="font-size:14px;color:var(--text);margin-bottom:14px">Buy one used, unlocked iPhone 13 with 128 GB of storage for no more than <b>$300 total</b> (before tax), including shipping, from a credible seller.</p>
+      <div class="hint" style="margin-bottom:14px">Before confirming, verify: condition, shipping cost, selected color, delivery address, and total price.</div>
+      <p style="font-size:12px;color:var(--light)">All listings, sellers, prices, and transactions are fictional. This is a CSE 463 class prototype. Not affiliated with eBay.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="screen" id="s2">
+  <div class="state-tag">S2 · Search Results</div>
+  <div class="page-title">3 phones match your budget</div>
+  <p class="page-sub">Each listing displays item + shipping together so you compare the real cost, not just the listed price.</p>
+  <div class="filters">
+    <span class="ftag">Under $300 total</span>
+    <span class="ftag">Good or better</span>
+    <span class="ftag">Unlocked · 128GB</span>
+    <span class="fcount">3 results</span>
+  </div>
+  <div id="cards" class="g3"></div>
+  <div class="actions">
+    <button class="btn btn-s" onclick="go(1)">← Edit search</button>
+    <button class="btn btn-p" onclick="go(3)">Compare all 3 →</button>
+  </div>
+</section>
+
+<!-- S3 -->
+<section class="screen" id="s3">
+  <div class="state-tag">S3 · Product Comparison</div>
+  <div class="page-title">Compare what matters before choosing</div>
+  <p class="page-sub">Price, shipping, condition, and seller feedback side by side, so nothing is hidden.</p>
+  <div class="hint">Select a listing below, then click "Inspect selected listing" to view details and choose a color.</div>
+  <div class="tbl-wrap">
+    <table><thead><tr>
+      <th class="radio-td"></th><th>Seller</th><th>Condition</th><th>Feedback</th><th>Item</th><th>Shipping</th><th>Total before tax</th>
+    </tr></thead><tbody id="cmpRows"></tbody></table>
+  </div>
+  <div class="actions">
+    <button class="btn btn-s" onclick="go(2)">← Results</button>
+    <button class="btn btn-p" onclick="go(4)">Inspect selected listing →</button>
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="screen" id="s4">
+  <div class="state-tag">S4 · Item Details & Color Selection</div>
+  <div class="page-title" id="d_title"></div>
+  <p class="page-sub">Review the listing details and choose a color before adding to your cart.</p>
+  <div class="g2">
+    <div class="card">
+      <div style="background:linear-gradient(145deg,#edf3fa,#d4dfee);border-radius:12px;height:260px;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><div class="phone phone-lg"></div></div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px" id="d_price"></div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:20px" id="d_note"></div>
+      <div id="d_facts"></div>
+      <div class="fg" style="margin-top:20px">
+        <label for="color">Choose color</label>
+        <select id="color"><option value="">Select a color…</option><option value="Midnight">Midnight: available</option><option value="Blue">Blue: unavailable</option><option value="Starlight">Starlight: available</option></select>
+        <p class="fg-hint">Selecting "Blue" triggers the recovery condition (S5).</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-s" onclick="go(3)">← Compare</button>
+        <button class="btn btn-p" style="flex:1" onclick="addCart()">Add to cart →</button>
+      </div>
+      <!-- Customer Reviews -->
+      <div class="reviews-section">
+        <h3>Customer Reviews</h3>
+        <div id="d_reviewSummary"></div>
+        <div id="d_reviews"></div>
+        <button class="reviews-toggle" id="reviewsToggle" onclick="toggleReviews()">View more reviews ▾</button>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:14px">Decision checklist</h3>
+        <div id="d_chk"></div>
+        <div class="note-box">Selecting "Blue" intentionally triggers the recovery condition (S5). Your selected listing is preserved throughout.</div>
+      </div>
+      <!-- Seller Information -->
+      <div class="card seller-detail-card">
+        <h3>Seller Information</h3>
+        <div id="d_sellerInfo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section class="screen" id="s5">
+  <div class="state-tag">S5 · Error Recovery</div>
+  <div class="page-title">That color is no longer available.</div>
+  <p class="page-sub">Your selected phone, seller, and price are saved. Choose an available color to continue.</p>
+  <div class="card" style="max-width:720px">
+    <div class="alert-warn">
+      <b>⚠ Blue is unavailable for this listing.</b>
+      <p>Your product selection, seller, and price have not changed. No item has been added to your cart yet.</p>
+    </div>
+    <p style="font-size:14px;color:var(--text);margin-bottom:18px">Choose an available color and continue, or go back to compare other listings.</p>
+    <div class="fg">
+      <label for="recColor">Available colors</label>
+      <select id="recColor"><option value="Midnight">Midnight</option><option value="Starlight">Starlight</option></select>
+    </div>
+    <div class="actions">
+      <button class="btn btn-s" onclick="go(3)">← Compare other phones</button>
+      <button class="btn btn-p" onclick="recover()">Use this color & continue →</button>
+    </div>
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="screen" id="s6">
+  <div class="state-tag">S6 · Shopping Cart</div>
+  <div class="page-title">Review the exact item you'll receive</div>
+  <p class="page-sub">Verify every detail before proceeding to checkout. You can go back to change your selection.</p>
+  <div class="g2">
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:16px">Cart · 1 item</h3>
+      <div id="cartInfo"></div>
+      <div class="actions">
+        <button class="btn btn-s" onclick="go(4)">← Change selection</button>
+        <button class="btn btn-p" style="flex:1" onclick="go(7)">Continue to checkout →</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:16px">Price transparency</h3>
+      <div id="cartTotals"></div>
+      <p style="font-size:11px;color:var(--light);margin-top:14px">Estimated tax is illustrative at 8% of item + shipping. This is not a real eBay tax quote.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S7 -->
+<section class="screen" id="s7">
+  <div class="state-tag">S7 · Simulated Checkout</div>
+  <div class="page-title">Check the details before placing your simulated order</div>
+  <p class="page-sub">All information is fictional. No real purchase, payment, or address collection will occur.</p>
+  <div class="g2">
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:16px">Delivery (fictional details only)</h3>
+      <div class="fg"><label for="fname">Full name</label><input type="text" id="fname" value="Ash Example"></div>
+      <div class="fg"><label for="addr">Street address</label><input type="text" id="addr" value="123 Example Lane"></div>
+      <div class="fg"><label for="zip">ZIP code (5 digits)</label><input type="text" id="zip" maxlength="5" placeholder="Enter a fictional ZIP"></div>
+      <div id="formErr" class="field-err" role="alert" aria-live="polite"></div>
+      <div class="fg"><label for="pay">Simulated payment</label><select id="pay"><option>Demo card ending 0000 (not charged)</option></select></div>
+      <div class="actions">
+        <button class="btn btn-s" onclick="go(6)">← Edit cart</button>
+        <button class="btn btn-p" style="flex:1" onclick="confirmOrder()">Place simulated order →</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:16px">Final order review</h3>
+      <div id="coTotals"></div>
+      <div class="hint" style="margin-top:16px">No real payment, address collection, or eBay transaction will occur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="screen" id="s8">
+  <div class="state-tag">S8 · Order Confirmation</div>
+  <div class="page-title">Your simulated order is complete.</div>
+  <div class="card" style="max-width:720px">
+    <div class="alert-ok">
+      <b>✓ Confirmation: DEMO-463-001</b>
+      <p>This was a class prototype. No purchase was placed and no payment was processed.</p>
+    </div>
+    <h3 style="font-size:16px;margin:20px 0 14px">What you selected</h3>
+    <div id="confirm"></div>
+    <p class="status-done">There is nothing else you need to do for this scenario.</p>
+    <div class="actions"><button class="btn btn-p" onclick="resetAll()">Start a new test →</button></div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<div class="footer">CSE 463 · Human-Centered eBay Shopping Redesign · Prototype v1 (pre-test) · Ash persona · All inventory, seller ratings, prices, and processing are fictional.</div>
+
 <script>
-const L=[{name:'iPhone 13 · 128GB · Unlocked',seller:'NorthStar Tech',fb:'99.1% positive · 1,240 ratings',cond:'Good',item:219,ship:0},{name:'iPhone 13 · 128GB · Unlocked',seller:'Metro Mobile',fb:'98.7% positive · 850 ratings',cond:'Very good',item:235,ship:12},{name:'iPhone 13 · 128GB · Unlocked',seller:'Lakeview Devices',fb:'99.6% positive · 3,200 ratings',cond:'Very good',item:245,ship:0}];
-const STEPS=['Search','Results','Compare','Details','Recover','Cart','Checkout','Confirm'];let cur=1,sel=0,clr='';
-const $=id=>document.getElementById(id);const m=n=>'$'+n.toFixed(2);const it=()=>L[sel];const tot=()=>it().item+it().ship;const grand=()=>+(tot()*1.08).toFixed(2);const isBadge=c=>c==='Good'?'badge-good':'badge-vgood';const isCtag=c=>c==='Good'?'cond-g':'cond-vg';
-function priceRows(){const x=it();return'<div class="drow"><span class="drow-label">Item price</span><span class="drow-val">'+m(x.item)+'</span></div><div class="drow"><span class="drow-label">Shipping</span><span class="drow-val">'+m(x.ship)+'</span></div><div class="drow"><span class="drow-label">Est. tax (8%)</span><span class="drow-val">'+m(tot()*.08)+'</span></div><div class="drow"><span class="drow-label" style="font-weight:700">Simulated total</span><span style="font-size:22px;font-weight:800">'+m(grand())+'</span></div>';}
-function productRows(){const x=it();return'<div class="drow"><span class="drow-label">Product</span><span class="drow-val">iPhone 13 · 128GB</span></div><div class="drow"><span class="drow-label">Seller</span><span class="drow-val">'+x.seller+'</span></div><div class="drow"><span class="drow-label">Condition</span><span class="drow-val">'+x.cond+'</span></div><div class="drow"><span class="drow-label">Color</span><span class="drow-val">'+(clr||'Not selected')+'</span></div>';}
-function render(){const x=it();$('cards').innerHTML=L.map((v,i)=>'<div class="pcard'+(sel===i?' chosen':'')+'"><div class="pcard-img"><div class="phone"></div><span class="pcard-badge '+isBadge(v.cond)+'">'+v.cond+' · Unlocked</span></div><div class="pcard-body"><h3>'+v.name+'</h3><p class="pcard-seller">'+v.seller+'</p><p class="pcard-rating">⭐ '+v.fb+'</p><div class="pcard-price">'+m(v.item+v.ship)+'</div><p class="pcard-breakdown">'+m(v.item)+' item + '+m(v.ship)+' shipping</p><button class="btn btn-p btn-full" onclick="sel='+i+';clr=\'\';$(\'color\').value=\'\';render();go(4)">Select & inspect →</button></div></div>').join('');$('cmpRows').innerHTML=L.map((v,i)=>'<tr class="'+(sel===i?'sel-row':'')+'"><td class="radio-td"><input type="radio" name="cmp"'+(sel===i?' checked':'')+' onchange="sel='+i+';clr=\'\';render()"></td><td><div class="seller-nm">'+v.seller+'</div><div class="seller-sub">iPhone 13 · 128GB · Unlocked</div></td><td><span class="cond-tag '+isCtag(v.cond)+'">'+v.cond+'</span></td><td>'+v.fb.split(' · ')[0]+'<br><span style="font-size:11px;color:var(--light)">'+v.fb.split(' · ')[1]+'</span></td><td>'+m(v.item)+'</td><td>'+m(v.ship)+'</td><td><div class="total-big">'+m(v.item+v.ship)+'</div>'+(i===0?'<div class="total-note">Lowest total</div>':i===2?'<div class="total-note">Top-rated seller</div>':'')+'</td></tr>').join('');$('d_title').textContent=x.name;$('d_price').textContent=m(tot())+' total before tax';$('d_note').textContent=m(x.item)+' item + '+m(x.ship)+' shipping · '+x.cond+' condition';$('d_facts').innerHTML='<div class="drow"><span class="drow-label">Seller</span><span class="drow-val">'+x.seller+'</span></div><div class="drow"><span class="drow-label">Feedback</span><span class="drow-val">'+x.fb+'</span></div><div class="drow"><span class="drow-label">Storage</span><span class="drow-val">128GB</span></div><div class="drow"><span class="drow-label">Network</span><span class="drow-val">Unlocked</span></div>';$('d_chk').innerHTML='<div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Phone</span><span class="chk-val">iPhone 13 · 128GB</span></div><div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Condition</span><span class="chk-val">'+x.cond+'</span></div><div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Seller</span><span class="chk-val">'+x.seller+'</span></div><div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Item + shipping</span><span class="chk-val">'+m(tot())+'</span></div><div class="chk"><span class="chk-icon '+(clr?'chk-ok':'chk-pend')+'">'+(clr?'✓':'?')+'</span><span class="chk-lbl">Color</span><span class="chk-val" '+(clr?'':'style="color:var(--orange)"')+'>'+(clr||'Not selected')+'</span></div>';$('cartInfo').innerHTML=productRows();$('cartTotals').innerHTML=priceRows();$('coTotals').innerHTML=productRows()+priceRows();$('confirm').innerHTML=productRows()+priceRows()+'<p style="font-size:13px;color:var(--light);margin-top:10px">Delivery to: '+$('addr').value+', ZIP '+$('zip').value+'</p>';}
-function go(n){if(n===6&&!clr){go(4);return}cur=n;document.querySelectorAll('.screen').forEach((el,i)=>el.classList.toggle('active',i+1===n));$('navChip').innerHTML='<b>S'+n+'</b> · '+STEPS[n-1];$('pBar').innerHTML=STEPS.map((_,i)=>'<div class="bar'+(i<n?' done':'')+'"></div>').join('');$('pLabels').innerHTML=STEPS.map((s,i)=>'<span class="'+(i+1===n?'now':'')+'">S'+(i+1)+' '+s+'</span>').join('');render();window.scrollTo(0,0);}
-function addCart(){const c=$('color').value;if(!c){$('color').focus();$('color').style.borderColor='var(--red)';return}if(c==='Blue'){clr='';go(5);return}clr=c;go(6);}
-function recover(){clr=$('recColor').value;$('color').value=clr;go(6);}
-function confirmOrder(){const z=$('zip').value.trim(),n=$('fname').value.trim(),a=$('addr').value.trim();if(!n||!a||!/^\d{5}$/.test(z)){$('formErr').textContent='Please enter a name, address, and valid 5-digit ZIP code.';$('zip').focus();return}$('formErr').textContent='';go(8);}
-function resetAll(){sel=0;clr='';$('q').value='Unlocked used iPhone 13 128GB';$('budget').value='300';$('cond').value='Good or better';$('color').value='';$('color').style.borderColor='';$('recColor').value='Midnight';$('fname').value='Ash Example';$('addr').value='123 Example Lane';$('zip').value='';$('formErr').textContent='';go(1);}
+/* ═══ DATA ═══ */
+const L=[
+  {name:'iPhone 13 · 128GB · Unlocked',seller:'NorthStar Tech',fb:'99.1% positive · 1,240 ratings',cond:'Good',item:219,ship:0},
+  {name:'iPhone 13 · 128GB · Unlocked',seller:'Metro Mobile',fb:'98.7% positive · 850 ratings',cond:'Very good',item:235,ship:12},
+  {name:'iPhone 13 · 128GB · Unlocked',seller:'Lakeview Devices',fb:'99.6% positive · 3,200 ratings',cond:'Very good',item:245,ship:0}
+];
+const REVIEWS={
+  'NorthStar Tech':{avg:4.3,count:87,list:[
+    {author:'M. Chen',stars:5,date:'Nov 2024',text:'Battery holds up well for a used phone. Screen had zero scratches. Shipped fast with tracking.',verified:true},
+    {author:'R. Patel',stars:4,date:'Oct 2024',text:'Good condition overall. One small scuff on the back corner, but nothing major. Works perfectly.',verified:true},
+    {author:'J. Torres',stars:4,date:'Oct 2024',text:'Came in original packaging. Seller was responsive when I had a question about unlocking. Solid purchase.',verified:true},
+    {author:'S. Kim',stars:5,date:'Sep 2024',text:'Exactly as described. Clean IMEI, no iCloud lock issues. Would buy from this seller again.',verified:true},
+    {author:'D. Wright',stars:3,date:'Sep 2024',text:'Phone works fine but battery health was at 81%, a bit lower than I expected for "good" condition.',verified:true}
+  ]},
+  'Metro Mobile':{avg:4.5,count:62,list:[
+    {author:'A. Garcia',stars:5,date:'Nov 2024',text:'Very good condition is accurate. Looks almost new. Fast two-day shipping with no extra charge.',verified:true},
+    {author:'L. Nguyen',stars:5,date:'Oct 2024',text:'Battery health at 91%. All buttons and cameras work. Great value at this price point.',verified:true},
+    {author:'K. Brown',stars:4,date:'Oct 2024',text:'Solid phone in great shape. Took an extra day to ship but seller communicated the delay upfront.',verified:true},
+    {author:'T. Davis',stars:4,date:'Sep 2024',text:'Only minor wear on the edges. Came with a free case, which was a nice bonus.',verified:true},
+    {author:'N. Singh',stars:5,date:'Aug 2024',text:'Second phone I have purchased from Metro Mobile. Consistently reliable quality and packaging.',verified:true}
+  ]},
+  'Lakeview Devices':{avg:4.7,count:215,list:[
+    {author:'C. Johnson',stars:5,date:'Nov 2024',text:'Top-notch seller. Phone looked brand new. Included battery health report showing 94%. Exceeded expectations.',verified:true},
+    {author:'E. Martinez',stars:5,date:'Nov 2024',text:'Free shipping and arrived in two days. Very good condition is an understatement; this phone is pristine.',verified:true},
+    {author:'B. Lee',stars:4,date:'Oct 2024',text:'Great phone and fast delivery. Only reason for 4 stars is the box was a bit beat up, but the phone was perfect.',verified:true},
+    {author:'H. Wilson',stars:5,date:'Oct 2024',text:'Lakeview includes a detailed condition report with photos. Makes buying used feel safe. Highly recommend.',verified:true},
+    {author:'F. Adams',stars:5,date:'Sep 2024',text:'Third purchase from Lakeview. Their grading is strict, so "very good" from them really means near-mint.',verified:true}
+  ]}
+};
+const SELLER_DETAILS={
+  'NorthStar Tech':{joined:'2019',location:'Austin, TX',returns:'30-day returns accepted',speed:'Ships within 1 business day',badge:'Power Seller'},
+  'Metro Mobile':{joined:'2020',location:'Chicago, IL',returns:'30-day returns accepted',speed:'Ships within 1 to 2 business days',badge:'Top Rated'},
+  'Lakeview Devices':{joined:'2017',location:'Portland, OR',returns:'60-day returns accepted',speed:'Ships within 1 business day',badge:'Top Rated Plus'}
+};
+const STEPS=['Search','Results','Compare','Details','Recover','Cart','Checkout','Confirm'];
+let cur=1,sel=0,clr='',reviewsExpanded=false;
+
+/* ═══ HELPERS ═══ */
+const $=id=>document.getElementById(id);
+const m=n=>'$'+n.toFixed(2);
+const it=()=>L[sel];
+const tot=()=>it().item+it().ship;
+const grand=()=>+(tot()*1.08).toFixed(2);
+const isBadge=c=>c==='Good'?'badge-good':'badge-vgood';
+const isCtag=c=>c==='Good'?'cond-g':'cond-vg';
+
+function priceRows(){const x=it();return`
+  <div class="drow"><span class="drow-label">Item price</span><span class="drow-val">${m(x.item)}</span></div>
+  <div class="drow"><span class="drow-label">Shipping</span><span class="drow-val">${m(x.ship)}</span></div>
+  <div class="drow"><span class="drow-label">Est. tax (8%)</span><span class="drow-val">${m(tot()*.08)}</span></div>
+  <div class="drow"><span class="drow-label" style="font-weight:700">Simulated total</span><span style="font-size:22px;font-weight:800">${m(grand())}</span></div>`;}
+
+function productRows(){const x=it();return`
+  <div class="drow"><span class="drow-label">Product</span><span class="drow-val">iPhone 13 · 128GB</span></div>
+  <div class="drow"><span class="drow-label">Seller</span><span class="drow-val">${x.seller}</span></div>
+  <div class="drow"><span class="drow-label">Condition</span><span class="drow-val">${x.cond}</span></div>
+  <div class="drow"><span class="drow-label">Color</span><span class="drow-val">${clr||'Not selected'}</span></div>`;}
+
+/* ═══ RENDER ═══ */
+function render(){
+  const x=it();
+  // Cards S2
+  $('cards').innerHTML=L.map((v,i)=>`
+    <div class="pcard${sel===i?' chosen':''}">
+      <div class="pcard-img"><div class="phone"></div><span class="pcard-badge ${isBadge(v.cond)}">${v.cond} · Unlocked</span></div>
+      <div class="pcard-body">
+        <h3>${v.name}</h3>
+        <p class="pcard-seller">${v.seller}</p>
+        <p class="pcard-rating">⭐ ${v.fb}</p>
+        <div class="pcard-price">${m(v.item+v.ship)}</div>
+        <p class="pcard-breakdown">${m(v.item)} item + ${m(v.ship)} shipping</p>
+        <button class="btn btn-p btn-full" onclick="sel=${i};clr='';reviewsExpanded=false;$('color').value='';render();go(4)">Select & inspect →</button>
+      </div>
+    </div>`).join('');
+  // Compare S3
+  $('cmpRows').innerHTML=L.map((v,i)=>`
+    <tr class="${sel===i?'sel-row':''}">
+      <td class="radio-td"><input type="radio" name="cmp"${sel===i?' checked':''} onchange="sel=${i};clr='';reviewsExpanded=false;render()"></td>
+      <td><div class="seller-nm">${v.seller}</div><div class="seller-sub">iPhone 13 · 128GB · Unlocked</div></td>
+      <td><span class="cond-tag ${isCtag(v.cond)}">${v.cond}</span></td>
+      <td>${v.fb.split(' · ')[0]}<br><span style="font-size:11px;color:var(--light)">${v.fb.split(' · ')[1]}</span></td>
+      <td>${m(v.item)}</td><td>${m(v.ship)}</td>
+      <td><div class="total-big">${m(v.item+v.ship)}</div>${i===0?'<div class="total-note">Lowest total</div>':i===2?'<div class="total-note">Top-rated seller</div>':''}</td>
+    </tr>`).join('');
+  // Detail S4
+  $('d_title').textContent=x.name;
+  $('d_price').textContent=m(tot())+' total before tax';
+  $('d_note').textContent=`${m(x.item)} item + ${m(x.ship)} shipping · ${x.cond} condition`;
+  $('d_facts').innerHTML=`
+    <div class="drow"><span class="drow-label">Seller</span><span class="drow-val">${x.seller}</span></div>
+    <div class="drow"><span class="drow-label">Feedback</span><span class="drow-val">${x.fb}</span></div>
+    <div class="drow"><span class="drow-label">Storage</span><span class="drow-val">128GB</span></div>
+    <div class="drow"><span class="drow-label">Network</span><span class="drow-val">Unlocked</span></div>`;
+  $('d_chk').innerHTML=`
+    <div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Phone</span><span class="chk-val">iPhone 13 · 128GB</span></div>
+    <div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Condition</span><span class="chk-val">${x.cond}</span></div>
+    <div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Seller</span><span class="chk-val">${x.seller}</span></div>
+    <div class="chk"><span class="chk-icon chk-ok">✓</span><span class="chk-lbl">Item + shipping</span><span class="chk-val">${m(tot())}</span></div>
+    <div class="chk"><span class="chk-icon ${clr?'chk-ok':'chk-pend'}">${clr?'✓':'?'}</span><span class="chk-lbl">Color</span><span class="chk-val" ${clr?'':'style="color:var(--orange)"'}>${clr||'Not selected'}</span></div>`;
+  renderReviews();renderSellerInfo();
+  // Cart S6
+  $('cartInfo').innerHTML=productRows();
+  $('cartTotals').innerHTML=priceRows();
+  // Checkout S7
+  $('coTotals').innerHTML=productRows()+priceRows();
+  // Confirm S8
+  $('confirm').innerHTML=productRows()+priceRows()+`<p style="font-size:13px;color:var(--light);margin-top:10px">Delivery to fictional address: ${$('addr').value}, ZIP ${$('zip').value}</p>`;
+}
+
+/* ═══ NAVIGATION ═══ */
+function go(n){
+  if(n===6&&!clr){go(4);return}
+  cur=n;
+  document.querySelectorAll('.screen').forEach((el,i)=>el.classList.toggle('active',i+1===n));
+  $('navChip').innerHTML=`<b>S${n}</b> · ${STEPS[n-1]}`;
+  // Progress
+  $('pBar').innerHTML=STEPS.map((_,i)=>`<div class="bar${i<n?' done':''}"></div>`).join('');
+  $('pLabels').innerHTML=STEPS.map((s,i)=>`<span class="${i+1===n?'now':''}">S${i+1} ${s}</span>`).join('');
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ═══ ACTIONS ═══ */
+function starStr(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function renderReviews(){
+  const x=it(),rv=REVIEWS[x.seller];if(!rv)return;
+  $('d_reviewSummary').innerHTML=`
+    <div class="reviews-summary">
+      <div class="reviews-avg">${rv.avg}</div>
+      <div><div class="reviews-stars">${starStr(Math.round(rv.avg))}</div>
+      <div class="reviews-count">${rv.count} ratings from verified buyers</div></div>
+    </div>`;
+  const show=reviewsExpanded?rv.list:rv.list.slice(0,3);
+  $('d_reviews').innerHTML=show.map(r=>`
+    <div class="review-card">
+      <div class="review-header"><span class="review-author">${r.author}</span><span class="review-date">${r.date}</span></div>
+      <div class="review-stars">${starStr(r.stars)}</div>
+      <div class="review-text">${r.text}</div>
+      ${r.verified?'<div class="review-verified">✓ Verified purchase</div>':''}
+    </div>`).join('');
+  const btn=$('reviewsToggle');
+  if(rv.list.length<=3){btn.style.display='none'}
+  else{btn.style.display='block';btn.textContent=reviewsExpanded?'Show fewer reviews ▴':'View more reviews ▾'}
+}
+function renderSellerInfo(){
+  const x=it(),sd=SELLER_DETAILS[x.seller];if(!sd)return;
+  $('d_sellerInfo').innerHTML=`
+    <div class="seller-stat"><span class="seller-stat-icon" style="background:var(--green-bg);color:var(--green)">★</span><div><div class="seller-stat-label">Feedback</div><div style="font-weight:700">${x.fb}</div></div></div>
+    <div class="seller-stat"><span class="seller-stat-icon" style="background:var(--blue-light);color:var(--blue)">📍</span><div><div class="seller-stat-label">Location</div><div style="font-weight:700">${sd.location}</div></div></div>
+    <div class="seller-stat"><span class="seller-stat-icon" style="background:var(--blue-light);color:var(--blue)">📦</span><div><div class="seller-stat-label">Shipping speed</div><div style="font-weight:700">${sd.speed}</div></div></div>
+    <div class="seller-stat"><span class="seller-stat-icon" style="background:var(--orange-bg);color:var(--orange)">↩</span><div><div class="seller-stat-label">Return policy</div><div style="font-weight:700">${sd.returns}</div></div></div>
+    <div class="seller-stat"><span class="seller-stat-icon" style="background:var(--green-bg);color:var(--green)">🏪</span><div><div class="seller-stat-label">Member since</div><div style="font-weight:700">${sd.joined}</div></div></div>
+    <div class="seller-badge">✓ ${sd.badge}</div>
+    <p style="font-size:11px;color:var(--light);margin-top:12px">All seller details, reviews, and ratings are fictional demo data for this prototype.</p>`;
+}
+function toggleReviews(){reviewsExpanded=!reviewsExpanded;renderReviews()}
+function addCart(){
+  const c=$('color').value;
+  if(!c){$('color').focus();$('color').style.borderColor='var(--red)';return}
+  if(c==='Blue'){clr='';go(5);return}
+  clr=c;go(6);
+}
+function recover(){clr=$('recColor').value;$('color').value=clr;go(6)}
+function confirmOrder(){
+  const z=$('zip').value.trim(),n=$('fname').value.trim(),a=$('addr').value.trim();
+  if(!n||!a||!/^\d{5}$/.test(z)){$('formErr').textContent='Please enter a fictional name, address, and valid 5-digit ZIP. Your cart is saved.';$('zip').focus();return}
+  $('formErr').textContent='';go(8);
+}
+function resetAll(){
+  sel=0;clr='';reviewsExpanded=false;
+  $('q').value='Unlocked used iPhone 13 128GB';$('budget').value='300';$('cond').value='Good or better';
+  $('color').value='';$('color').style.borderColor='';$('recColor').value='Midnight';
+  $('fname').value='Ash Example';$('addr').value='123 Example Lane';$('zip').value='';$('formErr').textContent='';
+  go(1);
+}
+
+/* ═══ INIT ═══ */
 go(1);
 </script>
 </body>
 </html>
-
-
